@@ -274,8 +274,7 @@ fun MainScreen() {
         Column() {
             Text("Доставка", fontWeight = FontWeight.Bold)
             Row(
-                modifier = Modifier.fillMaxWidth(),
-
+                modifier = Modifier.fillMaxWidth()
                 ) {
                 Text(
                     "Дополнительно 200 Р", Modifier
@@ -288,7 +287,6 @@ fun MainScreen() {
                     onCheckedChange = { delivery = it }
                 )
             }
-
             Column() {
                 Row(
                     verticalAlignment = Alignment.CenterVertically
@@ -310,41 +308,30 @@ fun MainScreen() {
                         println("Установлено количество: $amount")
                     }
                 )
-
                 Column() {
                     Text("Способ оплаты", fontWeight = FontWeight.Bold)
-
-                    // Список вариантов
                     val payments = listOf("Картой", "Наличными", "СБП")
-
-                    // Box нужен, чтобы меню открывалось ровно под кнопкой
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 8.dp)
                     ) {
-                        // Кнопка, которая выглядит как поле ввода
                         OutlinedButton(
                             onClick = { expanded = true },
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            // Текст прижимаем влево, а стрелочку вправо
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(selectedPayment, color = Color.Black)
-                                Text("⌄", color = Color.Gray)
                             }
                         }
-
-                        // Само выпадающее меню
                         DropdownMenu(
                             expanded = expanded,
                             onDismissRequest = { expanded = false },
-                            modifier = Modifier.fillMaxWidth(0.9f) // Чтобы меню было чуть уже кнопки
+                            modifier = Modifier.fillMaxWidth()
                         ) {
-                            // Цикл для создания пунктов меню
                             for (payment in payments) {
                                 DropdownMenuItem(
                                     text = { Text(payment) },
@@ -357,57 +344,6 @@ fun MainScreen() {
                         }
                     }
                 }
-
-//    var selected by remember { mutableStateOf("Выбери город: ") }
-//    var cities = listOf(
-//        "Краснодар",
-//        "Сочи",
-//        "Москва",
-//        "Уфа"
-//    )
-//    Box(
-//        modifier = Modifier.padding(20.dp)
-//    ) {
-//        Button(
-//            onClick = {
-//                expanded = true
-//            }
-//        ) {
-//            Text(selected)
-//        }
-//        DropdownMenu(
-//            expanded = expanded,
-//            onDismissRequest = {
-//                expanded =false
-//            }
-//        ) {
-//            for(city in cities){
-//                DropdownMenuItem(
-//                    text = {Text(city)},
-//                    onClick = {
-//                        selected = city
-//                        expanded = false
-//                    }
-//                )
-//            }
-//        }
-//    }
-//    ExposedDropdownMenuBox(
-//        expanded = expanded,
-//        onExpandedChange = {expanded=it}
-//    ) {
-//        OutlinedTextField(
-//            state = selected,
-//
-//            readOnly = true,
-//            label = {Text("Город")},
-//            trailingIcon = {
-//                TrailingIcon(
-//                    expanded = expanded
-//                )
-//            },
-//
-//        )
             }}}}
 
             @Preview(showBackground = true)
